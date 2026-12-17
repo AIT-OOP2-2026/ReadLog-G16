@@ -2,15 +2,15 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>注文管理システム</title>
+    <title>Read Log</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
-    <h1>注文管理システム</h1>
+    <h1>Read Log</h1>
     <ul>
-      <li><a href="{{ url_for('user.list') }}">ユーザー（顧客）</a></li>
-      <li><a href="{{ url_for('product.list') }}">製品</a></li>
-      <li><a href="{{ url_for('order.list') }}">注文</a></li>
+      <li><a href="{{ url_for('user.list') }}">読者（{{ user_count }}件）</a></li>
+      <li><a href="{{ url_for('book.list') }}">本（{{ book_count }}件）</a></li>
+      <li><a href="{{ url_for('log.list') }}">読書記録（{{ log_count }}件）</a></li>
     </ul>
 </body>
 </html>
