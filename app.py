@@ -20,8 +20,12 @@ def index():
         user_count=User.select().count(),
         book_count=Book.select().count(),
         log_count=Log.select().count(),
-        age_ranking=get_age_ranking(),
     )
+
+# 年代別ランキングのページ
+@app.route('/age-ranking')
+def age_ranking():
+    return render_template('age_ranking.html', age_ranking=get_age_ranking())
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080, debug=True)
