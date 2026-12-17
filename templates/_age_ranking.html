@@ -12,7 +12,7 @@
     <tbody>
         {% for age_group, books in age_ranking.items() %}
         <tr>
-            <td>{% if age_group == 0 %}10歳未満{% else %}{{ age_group }}代{% endif %}</td>
+            <td>{% if age_group == 0 %}10歳未満{% elif age_group == 50 %}50代以上{% else %}{{ age_group }}代{% endif %}</td>
             {% for i in range(3) %}
             <td>{% if i < books|length %}{{ books[i].title }}（{{ books[i].read_count }}件）{% else %}-{% endif %}</td>
             {% endfor %}
