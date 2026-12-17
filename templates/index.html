@@ -12,5 +12,7 @@
       <li><a href="{{ url_for('book.list') }}">本（{{ book_count }}件）</a></li>
       <li><a href="{{ url_for('log.list') }}">読書記録（{{ log_count }}件）</a></li>
     </ul>
+
+    {% include '_age_ranking.html' %}
 </body>
 </html>
