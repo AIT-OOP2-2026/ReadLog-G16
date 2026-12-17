@@ -1,0 +1,25 @@
+<h2>年代別ランキング TOP3</h2>
+{% if age_ranking %}
+<table>
+    <thead>
+        <tr>
+            <th>年代</th>
+            <th>1位</th>
+            <th>2位</th>
+            <th>3位</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for age_group, books in age_ranking.items() %}
+        <tr>
+            <td>{% if age_group == 0 %}10歳未満{% else %}{{ age_group }}代{% endif %}</td>
+            {% for i in range(3) %}
+            <td>{% if i < books|length %}{{ books[i].title }}（{{ books[i].read_count }}件）{% else %}-{% endif %}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>読書記録がまだありません</p>
+{% endif %}

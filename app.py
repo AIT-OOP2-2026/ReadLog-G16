@@ -1,6 +1,7 @@
 from flask import Flask, render_template
-from models import initialize_database
+from models import initialize_database, User, Book, Log
 from routes import blueprints
+from age_ranking import get_age_ranking
 
 app = Flask(__name__)
 
@@ -14,7 +15,13 @@ for blueprint in blueprints:
 # ホームページのルート
 @app.route('/')
 def index():
-    return render_template('index.html')
+    return render_template(
+        'index.html',
+        user_count=User.select().count(),
+        book_count=Book.select().count(),
+        log_count=Log.select().count(),
+        age_ranking=get_age_ranking(),
+    )
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080, debug=True)
