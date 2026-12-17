@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <a href="{{ url_for('log.add') }}">新規登録</a>
+    <table border="1">
+      <tr><th>ID</th><th>読者</th><th>本</th><th>ジャンル</th><th>記録日時</th><th>操作</th></tr>
+      {% for l in items %}
+      <tr>
+        <td>{{ l.id }}</td>
+        <td>{{ l.user.name }}</td>
+        <td>{{ l.book.title }}</td>
+        <td>{{ l.book.genre }}</td>
+        <td>{{ l.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td><a href="{{ url_for('log.edit', log_id=l.id) }}">編集</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">データがありません</td></tr>
+      {% endfor %}
+    </table>
+    <a href="{{ url_for('index') }}">トップへ戻る</a>
+</body>
+</html>
