@@ -12,10 +12,12 @@ def list():
 @user_bp.route('/add', methods=['GET', 'POST'])
 def add():
     if request.method == 'POST':
+        name = request.form['name']
         gender = request.form['gender']
         age = request.form['age']
 
         User.create(
+            name=name,
             gender=gender,
             age=age
         )
@@ -32,6 +34,7 @@ def edit(user_id):
         return redirect(url_for('user.list'))
 
     if request.method == 'POST':
+        user.name = request.form['name']
         user.gender = request.form['gender']
         user.age = request.form['age']
         user.save()
