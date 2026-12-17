@@ -1,9 +1,9 @@
-from peewee import Model, CharField, DecimalField
+from peewee import Model, CharField
 from .db import db
 
-class Product(Model):
-    name = CharField()
-    price = DecimalField()
+class Book(Model):
+    title = CharField()
+    genre = CharField()
 
     class Meta:
         database = db
