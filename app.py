@@ -1,6 +1,9 @@
 from flask import Flask, render_template
-from models import initialize_database
+from models import initialize_database, Book
 from routes import blueprints
+from peewee import fn
+from routes.genre_ranking import genre_ranking_bp
+
 
 app = Flask(__name__)
 
@@ -11,10 +14,30 @@ initialize_database()
 for blueprint in blueprints:
     app.register_blueprint(blueprint)
 
+app.register_blueprint(genre_ranking_bp)
+
+# ジャンル別ランキングのデータを取得する関数
+
+def get_genre_ranking():
+    rankings = (
+        Book
+        .select(Book.genre, fn.COUNT(Book.id).alias('count'))
+        .group_by(Book.genre)
+        .order_by(fn.COUNT(Book.id).desc())
+    )
+    labels = [item.genre for item in rankings]
+    counts = [item.count for item in rankings]
+    return labels, counts
+
 # ホームページのルート
 @app.route('/')
 def index():
-    return render_template('index.html')
+      labels, counts = get_genre_ranking()
+      return render_template(
+        'index.html',
+        labels=labels,
+        counts=counts
+    )
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080, debug=True)

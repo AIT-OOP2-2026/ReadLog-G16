@@ -12,5 +12,40 @@
       <li><a href="{{ url_for('book.list') }}">本（{{ book_count }}件）</a></li>
       <li><a href="{{ url_for('log.list') }}">読書記録（{{ log_count }}件）</a></li>
     </ul>
+    <h2>ジャンル別ランキング</h2>
+    <div style="width: 400px; margin: 30px;">
+        <canvas
+            id="genreChart"
+            data-labels="{{ labels | tojson | forceescape }}"
+            data-counts="{{ counts | tojson | forceescape }}">
+        </canvas>
+    </div>
+    <script>
+        const ctx = document.getElementById('genreChart');
+        const labels = JSON.parse(ctx.dataset.labels);
+        const counts = JSON.parse(ctx.dataset.counts);
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: '登録冊数',
+                    data: counts
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    title: {
+                        display: true,
+                        text: 'ジャンル別の本の登録数'
+                    }
+                }
+            }
+        });
+    </script>
 </body>
 </html>
