@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>読書記録追加</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>新しい読書記録を追加</h1>
+
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('log.list') }}">読書記録一覧</a></li>
+        <li>新規記録</li>
+    </ul>
+
+    <form action="{{ url_for('log.add') }}" method="post">
+        <label>
+            読者:
+            <select name="user_id" required>
+                {% for user in users %}
+                    <option value="{{ user.id }}">
+                        {{ user.gender }} ({{ user.age }}歳)
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+        <br>
+
+        <label>
+            本:
+            <select name="book_id" required>
+                {% for book in books %}
+                    <option value="{{ book.id }}">
+                        {{ book.title }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+        <br>
+
+        <button type="submit">登録</button>
+    </form>
+</body>
+</html>
