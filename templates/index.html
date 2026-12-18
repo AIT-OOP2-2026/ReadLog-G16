@@ -7,45 +7,12 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
-  <h1>Read Log</h1>
-  <p>
-    <a href="{{ url_for('user.list') }}">読者一覧</a> |
-    <a href="{{ url_for('book.list') }}">本一覧</a> |
-    <a href="{{ url_for('log.list') }}">読書記録一覧</a>
-  </p>
-
-  <h2>総合ランキング Top3</h2>
-  {% if rank_counts %}
-    <div style="max-width: 640px;">
-      <canvas id="rankChart" role="img" aria-label="よく読まれている本の上位3件の棒グラフ"></canvas>
-    </div>
-    <ol>
-      {% for label in rank_labels %}
-        <li value="{{ loop.index }}">{{ label.split(' ', 1)[1] }}：{{ rank_counts[loop.index0] }}件</li>
-      {% endfor %}
-    </ol>
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
-    <script>
-      new Chart(document.getElementById('rankChart'), {
-        type: 'bar',
-        data: {
-          labels: {{ rank_labels | tojson }},
-          datasets: [{
-            label: '読書記録数',
-            data: {{ rank_counts | tojson }},
-            backgroundColor: ['#d4a017', '#8a94a6', '#b0713a']
-          }]
-        },
-        options: {
-          indexAxis: 'y',
-          scales: { x: { beginAtZero: true, ticks: { precision: 0 } } },
-          plugins: { legend: { display: false } }
-        }
-      });
-    </script>
-  {% else %}
-    <p>まだ読書記録がありません。記録を登録するとランキングが表示されます。</p>
-  {% endif %}
+    <h1>Read Log</h1>
+    <ul>
+      <li><a href="{{ url_for('user.list') }}">読者（{{ user_count }}件）</a></li>
+      <li><a href="{{ url_for('book.list') }}">本（{{ book_count }}件）</a></li>
+      <li><a href="{{ url_for('log.list') }}">読書記録（{{ log_count }}件）</a></li>
+      <li><a href="{{ url_for('age_ranking') }}">年代別ランキング</a></li>
+    </ul>
 </body>
 </html>
