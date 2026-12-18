@@ -29,8 +29,6 @@ peewee==4.5.3
 
 ## 使い方: usage
 
-> このリポジトリのアプリを動作させるために行う手順を詳細に書いてください。
-
 ```bash
 $ python app.py
 # Try accessing "http://localhost:8080" in your browser.

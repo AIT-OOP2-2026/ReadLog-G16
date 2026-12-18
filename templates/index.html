@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <title>Read Log</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read Log</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
     <h1>Read Log</h1>
@@ -11,6 +12,7 @@
       <li><a href="{{ url_for('user.list') }}">読者（{{ user_count }}件）</a></li>
       <li><a href="{{ url_for('book.list') }}">本（{{ book_count }}件）</a></li>
       <li><a href="{{ url_for('log.list') }}">読書記録（{{ log_count }}件）</a></li>
+      <li><a href="{{ url_for('age_ranking') }}">年代別ランキング</a></li>
     </ul>
     <h2>ジャンル別ランキング</h2>
     <div style="width: 400px; margin: 30px;">
