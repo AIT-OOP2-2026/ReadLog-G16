@@ -2,35 +2,39 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>本の追加</title>
+    <title>読書記録追加</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
-    <h1>新しい本を追加</h1>
+    <h1>新しい読書記録を追加</h1>
 
     <ul class="breadcrumb">
         <li><a href="{{ url_for('index') }}">HOME</a></li>
-        <li><a href="{{ url_for('product.list') }}">本一覧</a></li>
-        <li>新規登録</li>
+        <li><a href="{{ url_for('log.list') }}">読書記録一覧</a></li>
+        <li>新規記録</li>
     </ul>
 
-    <form action="{{ url_for('product.add') }}" method="post">
+    <form action="{{ url_for('log.add') }}" method="post">
         <label>
-            タイトル:
-            <input type="text" name="title" required>
+            読者:
+            <select name="user_id" required>
+                {% for user in users %}
+                    <option value="{{ user.id }}">
+                        {{ user.gender }} ({{ user.age }}歳)
+                    </option>
+                {% endfor %}
+            </select>
         </label>
         <br>
 
-                <label>
-            ジャンル:
-            <select name="genre" required>
-                <option value="ホラー">ホラー</option>
-                <option value="ミステリー">ミステリー</option>
-                <option value="SF">SF</option>
-                <option value="恋愛">恋愛</option>
-                <option value="ファンタジー">ファンタジー</option>
-                <option value="スポーツ">スポーツ</option>
-                <option value="その他">その他</option>
+        <label>
+            本:
+            <select name="book_id" required>
+                {% for book in books %}
+                    <option value="{{ book.id }}">
+                        {{ book.title }}
+                    </option>
+                {% endfor %}
             </select>
         </label>
         <br>
