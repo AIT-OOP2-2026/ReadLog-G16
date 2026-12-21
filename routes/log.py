@@ -20,15 +20,25 @@ def list():
 
 @log_bp.route('/add', methods=['GET', 'POST'])
 def add():
-    if request.method == 'POST':
-        user_id = request.form['user_id']
-        book_id = request.form['book_id']
-        log_date = datetime.now()
-        Log.create(user=user_id, book=book_id, log_date=log_date)
-        return redirect(url_for('log.list'))
-
     users = User.select()
     books = Book.select()
+    if request.method == 'POST':
+        user_name = request.form.get('user_name', '').strip()
+        book_title = request.form.get('book_title', '').strip()
+        user = User.select().where(User.name == user_name).first()
+        book = Book.select().where(Book.title == book_title).first()
+        if not user or not book:
+            return render_template(
+                'log_add.html',
+                users=users,
+                books=books,
+                error='読者または本が登録されていません。先に登録してください。',
+                user_name=user_name,
+                book_title=book_title
+            )
+        log_date = datetime.now()
+        Log.create(user=user, book=book, log_date=log_date)
+        return redirect(url_for('log.list'))
     return render_template('log_add.html', users=users, books=books)
 
 
