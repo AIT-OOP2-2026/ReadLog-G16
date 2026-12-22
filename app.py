@@ -42,13 +42,9 @@ def index():
         counts=counts,
         user_count=User.select().count(),
         book_count=Book.select().count(),
-        log_count=Log.select().count()
+        log_count=Log.select().count(),
+        age_ranking=get_age_ranking()
     )
 
-@app.route('/age_ranking')
-def age_ranking():
-    ranking = get_age_ranking()
-    return render_template('age_ranking.html', age_ranking=ranking)
-    
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080, debug=True)
