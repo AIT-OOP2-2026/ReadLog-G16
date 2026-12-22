@@ -28,6 +28,42 @@
     </ul>
     <!-- ランキングを横に並べ、はみ出したら横スクロール -->
     <div class="ranking-row">
+
+    <!-- 総合ランキング -->
+    <section class="ranking-card">
+    <h2>総合ランキング TOP3</h2>
+    {% if rank_counts %}
+      <div style="width: 440px; max-width: 100%;">
+        <canvas id="rankChart" role="img" aria-label="よく読まれている本の上位3件の棒グラフ"></canvas>
+      </div>
+      <ol>
+        {% for label in rank_labels %}
+          <li value="{{ loop.index }}">{{ label.split(' ', 1)[1] }}：{{ rank_counts[loop.index0] }}件</li>
+        {% endfor %}
+      </ol>
+      <script>
+        new Chart(document.getElementById('rankChart'), {
+          type: 'bar',
+          data: {
+            labels: {{ rank_labels | tojson }},
+            datasets: [{
+              label: '読書記録数',
+              data: {{ rank_counts | tojson }},
+              backgroundColor: ['#d4a017', '#8a94a6', '#b0713a']
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            scales: { x: { beginAtZero: true, ticks: { precision: 0 } } },
+            plugins: { legend: { display: false } }
+          }
+        });
+      </script>
+    {% else %}
+      <p>まだ読書記録がありません。</p>
+    {% endif %}
+    </section>
+
     <section class="ranking-card">
     <h2>ジャンル別ランキング</h2>
     <div style="width: 400px; margin: 30px;">
