@@ -14,28 +14,38 @@
         <li>新規記録</li>
     </ul>
 
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
     <form action="{{ url_for('log.add') }}" method="post">
         <label>
             読者:
-            <select name="user_id" required>
+            <input type="text" name="user_name"
+                   list="user_list"
+                   value="{{ user_name or '' }}"
+                   placeholder="読者の名前を入力"
+                   required>
+            <datalist id="user_list">
                 {% for user in users %}
-                    <option value="{{ user.id }}">
-                        {{ user.gender }} ({{ user.age }}歳)
-                    </option>
+                    <option value="{{ user.name }}">
                 {% endfor %}
-            </select>
+            </datalist>
         </label>
         <br>
 
         <label>
             本:
-            <select name="book_id" required>
+            <input type="text" name="book_title"
+                   list="book_list"
+                   value="{{ book_title or '' }}"
+                   placeholder="本のタイトルを入力"
+                   required>
+            <datalist id="book_list">
                 {% for book in books %}
-                    <option value="{{ book.id }}">
-                        {{ book.title }}
-                    </option>
+                    <option value="{{ book.title }}">
                 {% endfor %}
-            </select>
+            </datalist>
         </label>
         <br>
 
